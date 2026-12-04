@@ -175,6 +175,20 @@ a,button{cursor:var(--cur-link)}
 .wip .board b i{animation:pulse 1.6s ease-in-out infinite}
 @keyframes run{to{transform:translateX(-50%)}}
 }
+/* Launch: the first time the matcher card scrolls into view, the tape and sign go up as before, then the tape snaps in the middle, the sign swings off its hook and drops, and the card lights up as shipped. Runs once per visit. */
+.wip .kind .st{display:inline-block}
+.wip.launch .kind .st{opacity:0}
+.wip.taped .tape .h,.wip.taped .board{will-change:transform,opacity}
+.wip.snap .tape .h{transition:transform .9s cubic-bezier(.3,.6,.4,1),opacity .5s ease .4s}
+.wip.snap .tape .h.l{transform:translate(-55%,22px) rotate(-9deg);opacity:0;clip-path:polygon(0 0,100% 0,96% 22%,100% 44%,95% 66%,99% 84%,96% 100%,0 100%)}
+.wip.snap .tape .h.r{transform:translate(55%,22px) rotate(9deg);opacity:0;clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,0 80%,5% 58%,1% 36%,4% 18%)}
+.wip.snap .board{animation:drop .95s cubic-bezier(.45,0,.8,.4) forwards;transform-origin:12% 8%}
+@keyframes drop{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}22%{opacity:1;transform:translate(-50%,-50%) rotate(16deg)}38%{opacity:1;transform:translate(-50%,-48%) rotate(10deg)}100%{opacity:0;transform:translate(-50%,160%) rotate(34deg)}}
+.wip.snap>.n,.wip.snap>div{opacity:1!important;transition:opacity .6s ease .35s}
+.wip.snap .kind .st,.wip.done .kind .st{opacity:1;animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .55s both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+.done .tape,.done .board{display:none}
+@media (prefers-reduced-motion:reduce){.wip.launch .kind .st{opacity:1}.wip.launch .tape,.wip.launch .board{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:ease}
 html.theming,html.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
 </style>
@@ -193,7 +207,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <p class="lede">I'm Muhammad Noor Ul Hassan Butt. I write <b>C, Java and Python</b> close to the metal, and I research <b>how hardware faults corrupt AI systems</b>. If it has to hold under load, I want to be the one who tested it.</p>
 <div class="actions">
 <a class="btn" href="#work">See the work</a>
-<a class="ghost" href="resume.pdf?v=20261127" target="_blank" rel="noopener">Résumé</a>
+<a class="ghost" href="resume.pdf?v=20261204" target="_blank" rel="noopener">Résumé</a>
 <a class="ghost" href="https://github.com/noorhusaan302-png" target="_blank" rel="noopener">GitHub</a>
 <a class="ghost" href="https://www.linkedin.com/in/muhammad-noor-ul-hassan-butt-84a553383/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="ghost" href="mailto:noorhusaan302@gmail.com">Email</a>
@@ -204,7 +218,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <div class="lbl"><i></i>Open to Summer 2027 internships</div>
 <dl>
 <dt>now</dt><dd>Fault-injection research on self-driving and LLM systems</dd>
-<dt>building</dt><dd>A resume matcher on my own C++/CUDA inference engine</dd>
+<dt>shipped</dt><dd>A resume matcher on my own C++/CUDA inference engine</dd>
 <dt>based</dt><dd>Fairfax, Virginia</dd>
 </dl>
 </div>
@@ -276,16 +290,17 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 </div>
 </article>
 
-<article class="case wip" id="matcher">
+<article class="case wip launch" id="matcher">
 <span class="n">04</span>
-<div><div class="kind">AI infrastructure · In progress</div><h3>Resume Matcher Engine</h3><p class="one">A resume-to-job matcher that runs its own models on an inference engine I'm writing from scratch in C++ and CUDA.</p><div class="stack">C++17 / CUDA / all-MiniLM-L6-v2 / GPT-2 / Qdrant (optional)</div></div>
+<div><div class="kind">AI infrastructure · <span class="st">Shipped</span></div><h3>Resume Matcher Engine</h3><p class="one">Ranks job posts against a resume and highlights the lines that match, running on an inference engine I wrote from scratch in C++ and CUDA.</p><div class="stack">C++17 / CUDA / all-MiniLM-L6-v2 / GPT-2 / Qdrant / BM25 / GitHub Actions</div></div>
 <div class="body">
 <dl>
 <dt>Problem</dt><dd>Job matching usually means sending your resume to someone else's AI API, and keyword filters miss a match when the wording differs.</dd>
-<dt>How</dt><dd>The engine loads the original <b>all-MiniLM-L6-v2</b> and <b>GPT-2</b> weights and runs them on the CPU or an NVIDIA GPU with <b>hand-written kernels</b>, with <b>no PyTorch or BLAS at run time</b>. Each job requirement is matched to the closest resume line by meaning, then scored by a small model <b>trained in the repo</b>.</dd>
-<dt>Status</dt><dd>Runs on my laptop today: drop in a resume and job posts, and it ranks the jobs and shows <b>line by line</b> what the resume covers and what it's missing. The public repo and a live demo are coming once it's ready.</dd>
+<dt>How</dt><dd>Matching runs in layers. Every line becomes a <b>MiniLM embedding</b>, and two searches, by meaning (<b>Qdrant</b>, batched in one request) and by keywords (<b>BM25</b>), are merged with <b>reciprocal rank fusion</b>. The top 30 jobs are scored requirement by requirement with a <b>logistic regression I trained</b>. The engine runs the original weights on the CPU or an NVIDIA GPU with <b>hand-written CUDA kernels</b>, with no PyTorch at run time.</dd>
+<dt>Result</dt><dd>Outputs <b>match PyTorch</b> to within 0.0000004. On a T4 the GPU kernels are <b>43x faster</b> for embeddings and 9.2x for GPT-2. The scorer gets <b>95.4% right</b> on job posts it never saw, and on a 120-job, 48-resume test set it reaches <b>nDCG@10 0.84</b>. The page highlights the matching lines right on the PDF and lists missing keywords.</dd>
 </dl>
-<div class="metrics"><span>C++ and CUDA</span><span>no ML library at run time</span><span>runs locally</span></div>
+<div class="metrics"><span>43x on GPU</span><span>95.4% scorer</span><span>nDCG@10 0.84</span><span>CI on every push</span></div>
+<div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/Resume-Matcher-Engine" target="_blank" rel="noopener">Source ↗</a></div>
 </div>
 <span class="tape a" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
 <span class="tape b" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
@@ -369,7 +384,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <a class="btn" href="mailto:noorhusaan302@gmail.com">Email me</a>
 <a class="ghost" href="https://www.linkedin.com/in/muhammad-noor-ul-hassan-butt-84a553383/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="ghost" href="https://github.com/noorhusaan302-png" target="_blank" rel="noopener">GitHub</a>
-<a class="ghost" href="resume.pdf?v=20261127" target="_blank" rel="noopener">Résumé</a>
+<a class="ghost" href="resume.pdf?v=20261204" target="_blank" rel="noopener">Résumé</a>
 </div>
 <footer class="mono"><span>Muhammad Noor Ul Hassan Butt · noorhusaan302@gmail.com</span><span>Fairfax, Virginia</span></footer>
 </section>
@@ -421,9 +436,15 @@ sync();
 var c=document.querySelector('.wip');if(!c)return;
 function ang(){var r=c.getBoundingClientRect();if(!r.width)return;c.style.setProperty('--ang',(Math.atan2(r.height,r.width)*180/Math.PI).toFixed(1)+'deg');c.style.setProperty('--len',Math.ceil(Math.hypot(r.width,r.height)+40)+'px');}
 ang();window.addEventListener('resize',ang);window.addEventListener('load',ang);
-var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(fine||!('IntersectionObserver' in window))return;
-var t;new IntersectionObserver(function(es){es.forEach(function(e){clearTimeout(t);if(e.isIntersecting){c.classList.add('taped');t=setTimeout(function(){c.classList.remove('taped');},3600);}else c.classList.remove('taped');});},{rootMargin:'-45% 0px -45% 0px'}).observe(c);
+function finish(){c.classList.remove('taped','snap','wip');c.classList.add('done');}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver' in window)){finish();return;}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.disconnect();
+c.classList.add('taped');
+setTimeout(function(){c.classList.add('snap');},1500);
+setTimeout(finish,2700);
+});},{threshold:.55});
+o.observe(c);
 })();
 
 
