@@ -248,8 +248,25 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <h2>Small tools, measured hard.</h2>
 <div class="cases">
 
-<article class="case">
+<article class="case wip launch" id="matcher">
 <span class="n">01</span>
+<div><div class="kind">AI infrastructure · <span class="st">Shipped</span></div><h3>Resume Matcher Engine</h3><p class="one">Ranks job posts against a resume and highlights the lines that match, running on an inference engine I wrote from scratch in C++ and CUDA.</p><div class="stack">C++17 / CUDA / all-MiniLM-L6-v2 / GPT-2 / Qdrant / BM25 / GitHub Actions</div></div>
+<div class="body">
+<dl>
+<dt>Problem</dt><dd>Job matching usually means sending your resume to someone else's AI API, and keyword filters miss a match when the wording differs.</dd>
+<dt>How</dt><dd>Matching runs in layers. Every line becomes a <b>MiniLM embedding</b>, and two searches, by meaning (<b>Qdrant</b>, batched in one request) and by keywords (<b>BM25</b>), are merged with <b>reciprocal rank fusion</b>. The top 30 jobs are scored requirement by requirement with a <b>logistic regression I trained</b>. The engine runs the original weights on the CPU or an NVIDIA GPU with <b>hand-written CUDA kernels</b>, with no PyTorch at run time.</dd>
+<dt>Result</dt><dd>Outputs <b>match PyTorch</b> to within 0.0000004. On a T4 the GPU kernels are <b>43x faster</b> for embeddings and 9.2x for GPT-2. The scorer gets <b>95.4% right</b> on job posts it never saw, and on a 120-job, 48-resume test set it reaches <b>nDCG@10 0.84</b>. The page highlights the matching lines right on the PDF and lists missing keywords.</dd>
+</dl>
+<div class="metrics"><span>43x on GPU</span><span>95.4% scorer</span><span>nDCG@10 0.84</span><span>CI on every push</span></div>
+<div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/Resume-Matcher-Engine" target="_blank" rel="noopener">Source ↗</a></div>
+</div>
+<span class="tape a" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
+<span class="tape b" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
+<span class="board" aria-hidden="true"><b><i></i>Under construction</b><small>launching soon</small></span>
+</article>
+
+<article class="case">
+<span class="n">02</span>
 <div><div class="kind">Security · AI</div><h3>AST Security Reviewer</h3><p class="one">A GitHub Action that flags SQL injection and hardcoded secrets on the exact line of a pull request, with optional fix suggestions from a model that runs on your own machine.</p><div class="stack">Java 21 / JavaParser / GitHub Actions / Spring Boot / Ollama / JUnit / Docker</div></div>
 <div class="body">
 <dl>
@@ -259,20 +276,6 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 </dl>
 <div class="metrics"><span>83% fewer false alarms</span><span>31 projects scanned</span><span>57 tests</span></div>
 <div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/ast-security-reviewer" target="_blank" rel="noopener">Source ↗</a> <a class="ghost" href="https://github.com/marketplace/actions/ast-security-reviewer" target="_blank" rel="noopener">Marketplace ↗</a> <a class="ghost" href="https://dev.to/hassan_59466a07a822f7d840/how-i-built-a-sql-injection-scanner-for-java-using-asts-as-a-sophomore-511c" target="_blank" rel="noopener">Write-up ↗</a></div>
-</div>
-</article>
-
-<article class="case">
-<span class="n">02</span>
-<div><div class="kind">Systems · Networking</div><h3>HTTP Caching Proxy</h3><p class="one">A multithreaded, event-driven forward proxy written from scratch in C.</p><div class="stack">C / pthreads / kqueue / sockets / Python tests</div></div>
-<div class="body">
-<dl>
-<dt>Problem</dt><dd>Every repeat request to the same site went all the way upstream, about 142 ms each time.</dd>
-<dt>How</dt><dd>Non-blocking <b>kqueue</b> event loop with a POSIX worker thread pool, an <b>LRU + TTL response cache</b> behind a mutex, per-client <b>token-bucket rate limiting</b>, a subdomain-aware blacklist and a live JSON <b>/stats</b> endpoint.</dd>
-<dt>Result</dt><dd><b>12,500+ cached requests/sec</b> from 50 concurrent clients with 0 errors. Cache hits come back in about 1.85 ms. 14 tests pass under AddressSanitizer and ThreadSanitizer.</dd>
-</dl>
-<div class="metrics"><span>12,500+ req/s</span><span>~1.85 ms hit</span><span>0 errors</span><span>14 tests</span></div>
-<div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/enterprise-c-proxy" target="_blank" rel="noopener">Source ↗</a></div>
 </div>
 </article>
 
@@ -290,39 +293,22 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 </div>
 </article>
 
-<article class="case wip launch" id="matcher">
+<article class="case">
 <span class="n">04</span>
-<div><div class="kind">AI infrastructure · <span class="st">Shipped</span></div><h3>Resume Matcher Engine</h3><p class="one">Ranks job posts against a resume and highlights the lines that match, running on an inference engine I wrote from scratch in C++ and CUDA.</p><div class="stack">C++17 / CUDA / all-MiniLM-L6-v2 / GPT-2 / Qdrant / BM25 / GitHub Actions</div></div>
+<div><div class="kind">Systems · Networking</div><h3>HTTP Caching Proxy</h3><p class="one">A multithreaded, event-driven forward proxy written from scratch in C.</p><div class="stack">C / pthreads / kqueue / sockets / Python tests</div></div>
 <div class="body">
 <dl>
-<dt>Problem</dt><dd>Job matching usually means sending your resume to someone else's AI API, and keyword filters miss a match when the wording differs.</dd>
-<dt>How</dt><dd>Matching runs in layers. Every line becomes a <b>MiniLM embedding</b>, and two searches, by meaning (<b>Qdrant</b>, batched in one request) and by keywords (<b>BM25</b>), are merged with <b>reciprocal rank fusion</b>. The top 30 jobs are scored requirement by requirement with a <b>logistic regression I trained</b>. The engine runs the original weights on the CPU or an NVIDIA GPU with <b>hand-written CUDA kernels</b>, with no PyTorch at run time.</dd>
-<dt>Result</dt><dd>Outputs <b>match PyTorch</b> to within 0.0000004. On a T4 the GPU kernels are <b>43x faster</b> for embeddings and 9.2x for GPT-2. The scorer gets <b>95.4% right</b> on job posts it never saw, and on a 120-job, 48-resume test set it reaches <b>nDCG@10 0.84</b>. The page highlights the matching lines right on the PDF and lists missing keywords.</dd>
+<dt>Problem</dt><dd>Every repeat request to the same site went all the way upstream, about 142 ms each time.</dd>
+<dt>How</dt><dd>Non-blocking <b>kqueue</b> event loop with a POSIX worker thread pool, an <b>LRU + TTL response cache</b> behind a mutex, per-client <b>token-bucket rate limiting</b>, a subdomain-aware blacklist and a live JSON <b>/stats</b> endpoint.</dd>
+<dt>Result</dt><dd><b>12,500+ cached requests/sec</b> from 50 concurrent clients with 0 errors. Cache hits come back in about 1.85 ms. 14 tests pass under AddressSanitizer and ThreadSanitizer.</dd>
 </dl>
-<div class="metrics"><span>43x on GPU</span><span>95.4% scorer</span><span>nDCG@10 0.84</span><span>CI on every push</span></div>
-<div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/Resume-Matcher-Engine" target="_blank" rel="noopener">Source ↗</a></div>
+<div class="metrics"><span>12,500+ req/s</span><span>~1.85 ms hit</span><span>0 errors</span><span>14 tests</span></div>
+<div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/enterprise-c-proxy" target="_blank" rel="noopener">Source ↗</a></div>
 </div>
-<span class="tape a" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
-<span class="tape b" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
-<span class="board" aria-hidden="true"><b><i></i>Under construction</b><small>launching soon</small></span>
 </article>
 
 <article class="case">
 <span class="n">05</span>
-<div><div class="kind">Shipped · Business</div><h3>Helios Boxing</h3><p class="one">The storefront for my own boxing gear brand. Live, and run by me.</p><div class="stack">WordPress / e-commerce / product and brand design</div></div>
-<div class="body">
-<dl>
-<dt>Problem</dt><dd>My boxing gear brand needed a real store that gyms and fighters could trust, not just a social media page.</dd>
-<dt>How</dt><dd>Built the site with a <b>product catalog</b> of seven essentials, a <b>size guide</b>, an inquiry flow for <b>bulk orders from gyms and teams</b>, and shipping offers.</dd>
-<dt>Result</dt><dd>Live at <b>heliosboxing.com</b>. I run it end to end, from the catalog to customer inquiries.</dd>
-</dl>
-<div class="metrics"><span>live site</span><span>7 products</span><span>bulk orders</span></div>
-<div class="links"><a class="ghost" href="https://heliosboxing.com" target="_blank" rel="noopener">Visit site ↗</a></div>
-</div>
-</article>
-
-<article class="case">
-<span class="n">06</span>
 <div><div class="kind">Operating systems</div><h3>Noorshell</h3><p class="one">A Unix shell written from scratch in C for macOS and Linux.</p><div class="stack">C / POSIX / fork / exec / pipes</div></div>
 <div class="body">
 <dl>
@@ -332,6 +318,20 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 </dl>
 <div class="metrics"><span>pipes</span><span>redirection</span><span>background jobs</span></div>
 <div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/Noorshell" target="_blank" rel="noopener">Source ↗</a></div>
+</div>
+</article>
+
+<article class="case">
+<span class="n">06</span>
+<div><div class="kind">Shipped · Business</div><h3>Helios Boxing</h3><p class="one">The storefront for my own boxing gear brand. Live, and run by me.</p><div class="stack">WordPress / e-commerce / product and brand design</div></div>
+<div class="body">
+<dl>
+<dt>Problem</dt><dd>My boxing gear brand needed a real store that gyms and fighters could trust, not just a social media page.</dd>
+<dt>How</dt><dd>Built the site with a <b>product catalog</b> of seven essentials, a <b>size guide</b>, an inquiry flow for <b>bulk orders from gyms and teams</b>, and shipping offers.</dd>
+<dt>Result</dt><dd>Live at <b>heliosboxing.com</b>. I run it end to end, from the catalog to customer inquiries.</dd>
+</dl>
+<div class="metrics"><span>live site</span><span>7 products</span><span>bulk orders</span></div>
+<div class="links"><a class="ghost" href="https://heliosboxing.com" target="_blank" rel="noopener">Visit site ↗</a></div>
 </div>
 </article>
 
