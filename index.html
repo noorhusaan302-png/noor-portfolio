@@ -207,7 +207,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <p class="lede">I'm Muhammad Noor Ul Hassan Butt. I write <b>C, Java and Python</b> close to the metal, and I research <b>how hardware faults corrupt AI systems</b>. If it has to hold under load, I want to be the one who tested it.</p>
 <div class="actions">
 <a class="btn" href="#work">See the work</a>
-<a class="ghost" href="resume.pdf?v=20261204b" target="_blank" rel="noopener">Résumé</a>
+<a class="ghost" href="resume.pdf?v=20261214" target="_blank" rel="noopener">Résumé</a>
 <a class="ghost" href="https://github.com/noorhusaan302-png" target="_blank" rel="noopener">GitHub</a>
 <a class="ghost" href="https://www.linkedin.com/in/muhammad-noor-ul-hassan-butt-84a553383/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="ghost" href="mailto:noorhusaan302@gmail.com">Email</a>
@@ -239,7 +239,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <div class="stats" aria-label="Numbers at a glance">
 <div><b>12,500+</b><span>cached requests / sec</span></div>
 <div><b>&lt;1 ms</b><span>LLM cache hit</span></div>
-<div><b>89</b><span>automated tests, 0 failing</span></div>
+<div><b>91%</b><span>lower LLM API cost, 5,000 real requests</span></div>
 <div><b>Dean's List</b><span>George Mason, Spring 2026</span></div>
 </div>
 
@@ -255,9 +255,9 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <dl>
 <dt>Problem</dt><dd>Job matching usually means sending your resume to someone else's AI API, and keyword filters miss a match when the wording differs.</dd>
 <dt>How</dt><dd>Matching runs in layers. Every line becomes a <b>MiniLM embedding</b>, and two searches, by meaning (<b>Qdrant</b>, batched in one request) and by keywords (<b>BM25</b>), are merged with <b>reciprocal rank fusion</b>. The top 30 jobs are scored requirement by requirement with a <b>logistic regression I trained</b>. The engine runs the original weights on the CPU or an NVIDIA GPU with <b>hand-written CUDA kernels</b>, with no PyTorch at run time.</dd>
-<dt>Result</dt><dd>Outputs <b>match PyTorch</b> to within 0.0000004. On a T4 the GPU kernels are <b>43x faster</b> for embeddings and 9.2x for GPT-2. The scorer gets <b>95.4% right</b> on job posts it never saw, and on a 120-job, 48-resume test set it reaches <b>nDCG@10 0.84</b>. The page highlights the matching lines right on the PDF, and every score under 100% lists the missing keywords behind it. With <b>live mode</b> it fills itself with the <b>~1,400 Summer 2027 internships</b> open right now, re-fetched every 6 hours by a GitHub Actions job, with filters for visa sponsorship, location and class year; one match against the whole list takes about <b>180 ms</b> on a T4.</dd>
+<dt>Result</dt><dd>Outputs <b>match PyTorch</b> to within 0.0000004. On a T4 the GPU kernels are <b>43x faster</b> for embeddings and 9.2x for GPT-2. The scorer gets <b>95.4% right</b> on job posts it never saw, and on a 120-job, 48-resume test set it reaches <b>nDCG@10 0.84</b>. The page highlights the matching lines right on the PDF, and every score under 100% lists the missing keywords behind it. With <b>live mode</b> it fills itself with the <b>~1,400 Summer 2027 internships</b> open right now, re-fetched every 6 hours by a GitHub Actions job, with filters for visa sponsorship, location and class year; one match against the whole list takes about <b>180 ms</b> on a T4. Checked against an LLM judge on <b>1,504 resume and job pairs</b> (Spearman 0.84), then added must-have and years checks that raised agreement on held-out hard pairs from 0.38 to <b>0.50</b>.</dd>
 </dl>
-<div class="metrics"><span>43x on GPU</span><span>95.4% scorer</span><span>nDCG@10 0.84</span><span>1,400 live roles</span><span>CI on every push</span></div>
+<div class="metrics"><span>43x on GPU</span><span>95.4% scorer</span><span>nDCG@10 0.84</span><span>1,400 live roles</span><span>judge check, 1,504 pairs</span></div>
 <div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/Resume-Matcher-Engine" target="_blank" rel="noopener">Source ↗</a></div>
 </div>
 <span class="tape a" aria-hidden="true"><span class="h l"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span><span class="h r"><span class="run">UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> UNDER CONSTRUCTION <em>///</em> SHIPPING SOON <em>///</em> </span></span></span>
@@ -271,24 +271,24 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <div class="body">
 <dl>
 <dt>Problem</dt><dd>SQL injection and hardcoded secrets slip through code review, and many teams can't send their code to a cloud AI.</dd>
-<dt>How</dt><dd><b>JavaParser AST visitors</b> walk each file as a syntax tree instead of regex-matching text, so they catch a query built three lines up. Any Java repo can add it as a <b>GitHub Action</b> in about 2 minutes. An optional Spring Boot webhook (verified with <b>constant-time HMAC-SHA256</b>) asks a local <b>Qwen 2.5 Coder</b> model for a fix and <b>re-parses</b> it so only valid Java is posted back.</dd>
+<dt>How</dt><dd><b>JavaParser AST visitors</b> walk each file as a syntax tree instead of regex-matching text, and <b>taint tracking</b> follows user input through the code to SQL, command and file sinks. Any Java repo can add it as a <b>GitHub Action</b> in about 2 minutes. An optional Spring Boot webhook (verified with <b>constant-time HMAC-SHA256</b>) asks a local <b>Qwen 2.5 Coder</b> model for a fix and <b>re-parses</b> it so only valid Java is posted back.</dd>
 <dt>Result</dt><dd>Ran it on <b>31 open-source projects (27,552 files)</b> and cut secret false alarms from <b>156 to 27, 83% fewer</b>, while still catching every real secret in that survey. Published on the <b>GitHub Marketplace</b>, with the SQL rule's weak OWASP Benchmark score reported honestly in the README.</dd>
 </dl>
-<div class="metrics"><span>83% fewer false alarms</span><span>31 projects scanned</span><span>57 tests</span></div>
+<div class="metrics"><span>83% fewer false alarms</span><span>31 projects scanned</span><span>172 tests</span></div>
 <div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/ast-security-reviewer" target="_blank" rel="noopener">Source ↗</a> <a class="ghost" href="https://github.com/marketplace/actions/ast-security-reviewer" target="_blank" rel="noopener">Marketplace ↗</a> <a class="ghost" href="https://dev.to/hassan_59466a07a822f7d840/how-i-built-a-sql-injection-scanner-for-java-using-asts-as-a-sophomore-511c" target="_blank" rel="noopener">Write-up ↗</a></div>
 </div>
 </article>
 
 <article class="case">
 <span class="n">03</span>
-<div><div class="kind">AI infrastructure</div><h3>LLM Caching Proxy</h3><p class="one">A drop-in cache for local LLMs, written in C. Point your app at it instead of Ollama and repeat requests come back from memory.</p><div class="stack">C / pthreads / POSIX sockets / Ollama / Docker / Python tests</div></div>
+<div><div class="kind">AI infrastructure</div><h3>LLM Caching Proxy</h3><p class="one">A drop-in cache for LLMs, written in C. Point your app at it instead of Ollama or the Claude API and repeat requests come back from memory.</p><div class="stack">C / OpenSSL / pthreads / POSIX sockets / Ollama / Claude API / Docker / Python tests</div></div>
 <div class="body">
 <dl>
 <dt>Problem</dt><dd>A local LLM re-runs the whole model even for a prompt it has already answered, and one slow client blocks everyone behind it.</dd>
-<dt>How</dt><dd>A <b>thread per client</b> over raw sockets, with a <b>mutex-protected LRU cache</b> in front of Ollama. It speaks the Ollama and <b>OpenAI-style APIs, streaming included</b>, and returns responses byte for byte with an <b>X-Cache: HIT/MISS</b> header. It only caches responses that provably finished, a fix I shipped after a Reddit user found a partial-response bug.</dd>
-<dt>Result</dt><dd>Repeat prompts answered in <b>under 1 ms</b>. 20 concurrent one-second calls went from <b>about 20 s to about 1 s</b>. 1,000 requests from 50 clients finished with 0 errors against a mock LLM server.</dd>
+<dt>How</dt><dd>A <b>thread per client</b> over raw sockets, with a <b>mutex-protected LRU cache</b> in front of Ollama. It speaks the Ollama and <b>OpenAI-style APIs, streaming included</b>, and returns responses byte for byte with an <b>X-Cache: HIT/MISS</b> header. It only caches responses that provably finished, a fix I shipped after a Reddit user found a partial-response bug. <b>Request coalescing</b> makes identical requests in flight share one upstream call.</dd>
+<dt>Result</dt><dd>Repeat prompts answered in <b>under 1 ms</b>. 20 concurrent one-second calls went from <b>about 20 s to about 1 s</b>. On <b>5,000 real Claude API requests</b> it cut the bill by <b>91%</b>, with hits in 0.1 ms against 1.9 s for a call to the API. With coalescing, 64 identical concurrent requests make <b>one</b> upstream call.</dd>
 </dl>
-<div class="metrics"><span>&lt;1 ms hit</span><span>20 s → 1 s</span><span>1,000 req, 0 errors</span><span>18 tests</span></div>
+<div class="metrics"><span>&lt;1 ms hit</span><span>20 s → 1 s</span><span>91% lower API cost</span><span>64 → 1 upstream</span><span>57 tests</span></div>
 <div class="links"><a class="ghost" href="https://github.com/noorhusaan302-png/llm-caching-proxy" target="_blank" rel="noopener">Source ↗</a></div>
 </div>
 </article>
@@ -384,7 +384,7 @@ html.theming,html.theming *{transition:background-color .35s ease,color .35s eas
 <a class="btn" href="mailto:noorhusaan302@gmail.com">Email me</a>
 <a class="ghost" href="https://www.linkedin.com/in/muhammad-noor-ul-hassan-butt-84a553383/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="ghost" href="https://github.com/noorhusaan302-png" target="_blank" rel="noopener">GitHub</a>
-<a class="ghost" href="resume.pdf?v=20261204b" target="_blank" rel="noopener">Résumé</a>
+<a class="ghost" href="resume.pdf?v=20261214" target="_blank" rel="noopener">Résumé</a>
 </div>
 <footer class="mono"><span>Muhammad Noor Ul Hassan Butt · noorhusaan302@gmail.com</span><span>Fairfax, Virginia</span></footer>
 </section>
