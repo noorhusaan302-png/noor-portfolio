@@ -8,7 +8,7 @@ Personal site for Muhammad Noor Ul Hassan Butt, a CS student and undergraduate r
 
 ## Why it looks like this
 
-The site is meant to read like a lab notebook: quiet, dark, and focused on numbers instead of decoration. Every figure on the page (2,000+ req/s, 20 s to 1 s, 0 errors) comes from a real test of a real project.
+The site is meant to read like a lab notebook: quiet, dark, and focused on numbers instead of decoration. Every figure on the page (43x faster embeddings, 91% lower API cost, 2,000 robot trials) comes from a real test of a real project.
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|
@@ -34,7 +34,7 @@ The site is deliberately framework-free. It loads fast, has nothing to update, a
 - **Results terminal:** the hero panel types out benchmark results from each project, line by line.
 - **Neon cursor:** a glowing dot with a trailing ring that grows over links. It runs only on a mouse or trackpad and leaves touch devices alone.
 - **Project ledger:** numbered rows with the result pinned on the right. They slide on hover and collapse to a stack on phones.
-- **Research section:** what I study (fault injection and silent data corruption in self-driving and LLM systems) and the compute behind it.
+- **Research section:** what I study (soft errors and silent data corruption in robotics, self-driving and LLM systems) and the compute behind it.
 - **Résumé:** linked from the hero as `resume.pdf`.
 - **Accessibility:** animations switch off under `prefers-reduced-motion`, and decorative elements are hidden from screen readers.
 
